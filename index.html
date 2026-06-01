@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Coding Tom & Jerry</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   <div id="start-screen" class="screen active min-vh-100 d-flex flex-column justify-content-center align-items-center position-relative w-100">
+        
+        <div class="position-absolute top-0 start-0 w-100 h-100" style="background-color: rgba(0, 0, 0, 0.066); z-index: 1;"></div>
+        
+        <div class="top-controls position-absolute top-0 end-0 p-4 d-flex gap-3" style="z-index: 2;">
+            <div class="toggle-pill d-flex align-items-center gap-2 px-3 py-1 bg-white rounded-pill shadow-sm fw-bold" onclick="musicStart()"> 
+                <i class="bi bi-music-note-beamed"></i> Musik 
+                <div class="form-check form-switch m-0 pb-1">
+                    <input class="form-check-input" type="checkbox" id="musicToggle" checked>
+                </div>
+            </div>
+            <div class="toggle-pill d-flex align-items-center gap-2 px-3 py-1 bg-white rounded-pill shadow-sm">
+                Tema <i class="bi bi-sun-fill text-warning"></i> / <i class="bi bi-moon-fill text-secondary"></i>
+            </div>
+        </div>
+
+        <div class="container position-relative" style="z-index: 2;">
+            <div class="row w-100 align-items-center justify-content-end">
+                <div class="col-md-7 col-lg-6 d-flex flex-column align-items-md-start align-items-center text-md-start text-center">
+                    <img src="assets/logo-tom-jerry.png" alt="Logo" class="mb-3" style="height: 60px;" onerror="this.style.display='none'">
+                    
+                    <h1 class="display-4 fw-black text-white text-stroke mb-0">Quiz Coding</h1>
+                    <h1 class="display-5 fw-black text-warning text-stroke mb-3">Tom & Jerry</h1>
+                    <p class="text-white fw-semibold mb-4 text-stroke-light">Uji pengetahuanmu tentang dasar HTML, CSS, dan PHP!</p>
+                    
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="info-box bg-white shadow-sm rounded-4 p-3 text-center">
+                            <i class="bi bi-file-text fs-3 text-secondary"></i>
+                            <div class="fw-bold mt-1">20 Soal</div>
+                        </div>
+                        <div class="info-box bg-white shadow-sm rounded-4 p-3 text-center">
+                            <i class="bi bi-stopwatch fs-3 text-secondary"></i>
+                            <div class="fw-bold mt-1">45 Detik</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">per soal</div>
+                        </div>
+                        <div class="info-box bg-white shadow-sm rounded-4 p-3 text-center">
+                            <i class="bi bi-list-check fs-3 text-secondary"></i>
+                            <div class="fw-bold mt-1">5 Pilihan</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">Jawaban</div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-warning btn-lg rounded-pill px-5 py-3 fw-bold shadow-sm d-flex align-items-center gap-2" onclick="startQuiz()">
+                        <i class="bi bi-play-circle-fill fs-4"></i> Mulai Quiz
+                    </button>
+                    <p class="text-white mt-3 text-stroke-light" style="font-size: 0.85rem;">
+                        <i class="bi bi-lightbulb text-warning"></i> Jawaban tidak langsung dinilai.<br>Lihat hasil di akhir ya!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="quiz-screen" class="screen container min-vh-100 py-4 d-none flex-column">
+        <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 rounded-pill shadow-sm">
+            <div class="fw-bold px-3">Soal <span class="text-warning" id="current-q-num">1</span> dari 20</div>
+            <div class="progress flex-grow-1 mx-4" style="height: 12px;">
+                <div class="progress-bar bg-warning rounded-pill" id="progress-bar" style="width: 5%"></div>
+            </div>
+            <div class="fw-bold text-muted me-3" id="progress-text">5%</div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-light rounded-circle"><i class="bi bi-music-note-beamed"></i></button>
+                <button class="btn btn-light rounded-circle"><i class="bi bi-list"></i></button>
+            </div>
+        </div>
+
+        <div class="row flex-grow-1">
+            <div class="col-md-4 d-flex flex-column align-items-center justify-content-center bg-white rounded-4 shadow-sm p-4 mb-3 mb-md-0">
+                <div class="timer-circle position-relative d-flex justify-content-center align-items-center mb-4" id="timer-circle">
+                    <div class="timer-inner bg-white rounded-circle d-flex flex-column justify-content-center align-items-center text-center">
+                        <span class="display-3 fw-black mb-0" id="time-left">45</span>
+    
+                    </div>
+                </div>
+                <img src="assets/tom-head.png" alt="Tom" width="80" class="mb-2" id="timer-character">
+                <h5 class="text-danger fw-bold text-center d-none" id="timeout-warning">Waktu hampir habis!</h5>
+            </div>
+
+            <div class="col-md-8 ps-md-4 d-flex flex-column">
+                <div class="bg-white rounded-4 shadow-sm p-4 flex-grow-1 d-flex flex-column">
+                    <h5 class="fw-bold mb-4 text-dark" id="question-text">Loading question...</h5>
+                    
+                    <div class="options-container d-flex flex-column gap-3 mb-4" id="options-container">
+                        </div>
+
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                        <button class="btn btn-secondary rounded-pill px-4 fw-bold" id="btn-prev" onclick="prevQuestion()">
+                            <i class="bi bi-chevron-left"></i> Sebelumnya
+                        </button>
+                        <button class="btn btn-warning rounded-pill px-5 fw-bold shadow-sm" id="btn-next" onclick="nextQuestion()">
+                            Next <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="text-end mt-2 pe-3">
+                    <img src="assets/jerry-head.png" alt="Jerry" width="60">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen container min-vh-100 py-4 d-none d-flex flex-column justify-content-center">
+        <div class="bg-white rounded-5 shadow p-4 p-md-5 position-relative overflow-hidden">
+            <h1 class="text-center fw-black mb-5 text-dark text-stroke-light">Quiz Selesai! <i class="bi bi-stars text-warning"></i></h1>
+            
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center position-relative mb-4 mb-md-0">
+                    <img src="assets/tom-jerry-result.png" alt="Tom & Jerry Result" class="img-fluid" style="max-height: 350px;">
+                </div>
+                
+                <div class="col-md-8">
+                    <div class="row g-3 mb-4 text-center">
+                        <div class="col-sm-4">
+                            <div class="border rounded-4 p-3 bg-light h-100">
+                                <h6 class="fw-bold text-secondary">Skor Akhir</h6>
+                                <div class="display-3 fw-black text-warning"><span id="final-score">0</span></div>
+                                <div class="fw-bold text-muted">dari 100</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-8">
+                            <div class="d-flex gap-3 h-100">
+                                <div class="border rounded-4 p-3 bg-light flex-grow-1">
+                                    <h6 class="fw-bold text-secondary">Benar</h6>
+                                    <div class="display-5 fw-bold text-success" id="final-correct">0</div>
+                                </div>
+                                <div class="border rounded-4 p-3 bg-light flex-grow-1">
+                                    <h6 class="fw-bold text-secondary">Salah</h6>
+                                    <div class="display-5 fw-bold text-danger" id="final-wrong">0</div>
+                                </div>
+                                <div class="border rounded-4 p-3 bg-light flex-grow-1">
+                                    <h6 class="fw-bold text-secondary">Persentase</h6>
+                                    <div class="display-5 fw-bold text-primary"><span id="final-percent">0</span>%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-dark text-white rounded-4 p-3 mb-4 text-center shadow-sm">
+                        <h5 class="mb-0 fw-bold"><i class="bi bi-fire text-warning"></i> <span id="feedback-msg">Coding monster!</span></h5>
+                    </div>
+
+                    <div class="border rounded-4 p-4 bg-light mb-4">
+                        <h6 class="fw-bold mb-3 text-center">Ringkasan Hasil</h6>
+                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                            <span><i class="bi bi-check-circle text-success me-2"></i> <span id="sum-correct" class="fw-bold">0</span></span>
+                            <span class="text-secondary">Jawaban Benar</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                            <span><i class="bi bi-x-circle text-danger me-2"></i> <span id="sum-wrong" class="fw-bold">0</span></span>
+                            <span class="text-secondary">Jawaban Salah</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span><i class="bi bi-clock-history text-secondary me-2"></i> <span id="sum-timeout" class="fw-bold">0</span></span>
+                            <span class="text-secondary">Waktu Habis</span>
+                        </div>
+                    </div>
+
+                    <div class="text-end">
+                        <button class="btn btn-warning btn-lg rounded-pill px-5 fw-bold shadow" onclick="restartQuiz()">
+                            <i class="bi bi-arrow-clockwise"></i> Restart Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<div id="custom-alert" class="custom-alert-overlay d-none">
+        <div class="custom-alert-box text-center p-4">
+            <div class="d-flex justify-content-center gap-3 mb-3">
+                <img src="assets/tom-head.png" alt="Tom" width="75" class="tom-shake">
+                <img src="assets/jerry-head.png" alt="Jerry" width="55" class="jerry-bounce">
+            </div>
+            <h3 class="fw-black text-dark text-stroke-light mb-2" id="custom-alert-title">Waduh, Belum Diisi!</h3>
+            <p class="fw-semibold text-muted mb-4" id="custom-alert-message">Pilih jawaban dulu atau tunggu waktu habis!</p>
+            <button class="btn btn-warning rounded-pill px-5 py-2 fw-bold shadow-sm" onclick="closeCustomAlert()">
+                Oke, Siap! <i class="bi bi-hand-thumbs-up-fill"></i>
+            </button>
+        </div>
+    </div>  
+
+  <audio id="bgMusic" loop>
+        <source src="assets/music.mp3" type="audio/mpeg">
+        Browser lu tidak support audio.
+    </audio>
+
+    <audio id="clickSound">
+        <source src="assets/click.wav" type="audio/wav">
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap');
+
+:root {
+    --yellow-btn: #ffca28;
+}
+
+/* 1. Paksa background muncul di semua halaman */
+body {
+    font-family: 'Nunito', sans-serif;
+    color: #2d3436;
+    background-image: url('assets/tom-jerry-start.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-attachment: fixed !important;
+    background-repeat: no-repeat !important;
+    min-height: 100vh;
+}
+
+/* 2. Bikin kotak putih jadi transparan (Glassmorphism) */
+.bg-white {
+    background-color: rgba(255, 255, 255, 0.418) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.226);
+    border-radius: 20px;    
+}
+
+/* Typography Helpers */
+.fw-black { font-weight: 900; }
+.text-stroke {
+    -webkit-text-stroke: 2px #333;  
+    text-shadow: 3px 3px 0px rgba(226, 0, 0, 0.2);
+}
+
+/* Screen Management */
+.screen { display: none !important; }
+.screen.active { display: flex !important; }
+
+/* Custom Buttons */
+.btn-warning {
+    background-color: var(--yellow-btn);
+    border-color: var(--yellow-btn);
+    color: #333;
+}
+.btn-warning:hover {
+    background-color: #ffb300;
+}
+
+/* Timer Circle */
+.timer-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: conic-gradient(#374151 360deg, #e9ecef 0deg);
+}
+
+/* Custom Options */
+.option-item {
+    border: 2px solid rgba(233, 236, 239, 0.8);
+    border-radius: 12px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: rgba(255, 255, 255, 0.5); /* Semi transparan */
+}
+.option-item:hover {
+    border-color: #adb5bd;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+.option-item.selected {
+    border-color: var(--yellow-btn);
+    background-color: #fffde7;
+}
+.option-letter {
+    width: 35px;
+    height: 35px;
+    background-color: #6c757d;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+.option-item.selected .option-letter {
+    background-color: var(--yellow-btn);
+    color: #333;
+}
+.option-text {
+    font-weight: 600;
+    color: #495057;
+    margin: 0;
+}
+
+/* ==========================================
+   CUSTOM ALERT THEME TOM & JERRY (MODAL)
+   ========================================== */
+.custom-alert-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px); /* Efek blur layar belakang kuis */
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+/* Aktifkan overlay transparan */
+.custom-alert-overlay.active {
+    opacity: 1;
+}
+
+/* Kotak Alert Desain Glassmorphism & Border Kuning khas Tom & Jerry */
+.custom-alert-box {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(15px);
+    border: 4px solid var(--yellow-btn);
+    border-radius: 25px;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    transform: scale(0.7);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.25);
+}
+
+/* Animasi Pop-up membesar saat muncul */
+.custom-alert-overlay.active .custom-alert-box {
+    transform: scale(1);
+}
+
+/* Animasi Kepala Tom Geleng-geleng Panik */
+.tom-shake {
+    animation: alertTomShake 1.5s infinite ease-in-out;
+}
+@keyframes alertTomShake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-12deg); }
+    75% { transform: rotate(12deg); }
+}
+
+/* Animasi Kepala Jerry Lompat Kegirangan */
+.jerry-bounce {
+    animation: alertJerryBounce 1.2s infinite ease-in-out;
+}
+@keyframes alertJerryBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
